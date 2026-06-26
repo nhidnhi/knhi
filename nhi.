@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Natsu Amalfi Park - Dịch vụ Dắt chó đi dạo & Trông giữ Thú cưng</title>
+  <meta name="description" content="Dịch vụ chăm sóc và dắt thú cưng đi dạo tại các công viên xanh mát Việt Nam. Đặt lịch nhanh chóng, theo dõi hành trình thực tế với phong cách Ý - Nhật tối giản và tươi mới.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Quicksand:wght@300..700&display=swap" rel="stylesheet">
+  
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Header Navigation -->
+  <header class="navbar">
+    <div class="container navbar-container">
+      <a href="#" class="logo" id="nav-logo">
+        <span class="logo-icon"><i class="fa-solid fa-seedling"></i></span>
+        <span class="logo-text">Natsu Amalfi <span class="logo-highlight">Park</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services" class="nav-item">Dịch vụ</a>
+        <a href="#weather-section" class="nav-item">Thời tiết & Giờ đẹp</a>
+        <a href="#map-section" class="nav-item">Chi nhánh</a>
+        <a href="#tracking-section" class="nav-item">Tra cứu đơn</a>
+        <a href="#reviews" class="nav-item">Đánh giá</a>
+      </nav>
+      <a href="#booking-section" class="btn btn-primary nav-cta" id="nav-cta-btn">Đặt lịch ngay</a>
+    </div>
+  </header>
+  <main>
+    
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg-shapes">
+        <div class="shape shape-lemon"></div>
+        <div class="shape shape-terracotta"></div>
+        <div class="shape shape-blue"></div>
+      </div>
+      <div class="container hero-container">
+        <div class="hero-content">
+          <div class="badge-summer">
+            <span class="badge-icon"><i class="fa-solid fa-sun"></i></span>
+            Vibe Mùa hè Ý - Nhật thanh mát
+          </div>
+          <h1 class="hero-title">Ngày hè xanh mát,<br>chăm sóc <span class="text-gradient">thú cưng</span> trọn vẹn</h1>
+          <p class="hero-subtitle">
+            Dịch vụ dắt chó đi dạo và trông giữ thú cưng tại công viên xanh Việt Nam. 
+            Kết hợp sự chuyên nghiệp chuẩn Nhật và lòng hiếu khách nồng nhiệt vùng Địa Trung Hải.
+          </p>
+          <div class="hero-actions">
+            <a href="#booking-section" class="btn btn-primary btn-large" id="hero-cta-primary">
+              <i class="fa-regular fa-calendar-check"></i> Đặt lịch dạo chơi
+            </a>
+            <a href="#tracking-section" class="btn btn-secondary btn-large" id="hero-cta-secondary">
+              <i class="fa-solid fa-magnifying-glass"></i> Tra cứu hành trình
+            </a>
+          </div>
+        </div>
+        <div class="hero-image-wrapper">
+          <div class="lily-decoration lily-top-right">✿</div>
+          <div class="lily-decoration lily-bottom-left">✿</div>
+          <div class="hero-image-card">
+            <!-- Image placeholder filled via image generator / local assets later -->
+            <img src="assets/hero_pets.jpg" alt="Chó Shiba và Mèo lười dạo mát trong công viên rợp bóng hoa ly" id="hero-main-img" onerror="this.src='https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=800'">
+            <div class="floating-badge badge-pet">
+              <i class="fa-solid fa-heart text-accent"></i> 100% Yêu thương
+            </div>
+            <div class="floating-badge badge-location">
+              <i class="fa-solid fa-tree text-primary"></i> Công viên Tao Đàn
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Weather Advisory Section -->
+    <section class="weather-section" id="weather-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Khuyến nghị thời tiết đi dạo hôm nay</h2>
+          <p class="section-subtitle">Chăm sóc đệm chân thú cưng trong mùa hè oi ả của Việt Nam</p>
+        </div>
+        <div class="weather-card-container">
+          <div class="weather-card main-weather-info">
+            <div class="weather-header">
+              <span class="location-name"><i class="fa-solid fa-location-dot"></i> TP. Hồ Chí Minh / Hà Nội</span>
+              <span class="weather-status-tag" id="weather-status">Thời tiết nắng nóng</span>
+            </div>
+            <div class="weather-body">
+              <div class="temp-display">
+                <span class="temp-icon" id="weather-temp-icon"><i class="fa-solid fa-temperature-high"></i></span>
+                <span class="temp-val" id="weather-temp-value">33</span><span class="temp-unit">°C</span>
+              </div>
+              <div class="weather-details">
+                <p id="weather-desc">Nhiệt độ ngoài trời khá cao, mặt đường nhựa hấp thụ nhiệt mạnh.</p>
+                <div class="weather-stats">
+                  <div class="stat-item"><i class="fa-solid fa-droplet"></i> Độ ẩm: <span id="weather-humidity">70%</span></div>
+                  <div class="stat-item"><i class="fa-solid fa-wind"></i> Gió nhẹ: <span id="weather-wind">12 km/h</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <div class="weather-card walking-recommendation warning-card">
+            <div class="rec-header">
+              <i class="fa-solid fa-circle-exclamation rec-icon"></i>
+              <h3>Khung Giờ Vàng Nên Đi Dạo</h3>
+            </div>
+            <div class="rec-body">
+              <p>Mặt đường xi măng vào buổi trưa có thể đạt tới 50°C, gây tổn thương đệm chân của cún. Chúng tôi khuyên bạn nên chọn các khung giờ sau:</p>
+              <div class="time-slots">
+                <div class="time-slot slot-morning">
+                  <div class="slot-time"><i class="fa-regular fa-clock"></i> 06:00 - 07:30</div>
+                  <div class="slot-status badge-success">Mát mẻ lý tưởng</div>
+                </div>
+                <div class="time-slot slot-evening">
+                  <div class="slot-time"><i class="fa-regular fa-clock"></i> 16:30 - 18:30</div>
+                  <div class="slot-status badge-success">Nhiệt độ hạ, nhiều bóng râm</div>
+                </div>
+                <div class="time-slot slot-danger">
+                  <div class="slot-time"><i class="fa-regular fa-clock"></i> 10:00 - 15:30</div>
+                  <div class="slot-status badge-danger">Tránh dạo đường nhựa</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Services Showcase Section -->
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Gói Dịch Vụ Mùa Hè</h2>
+          <p class="section-subtitle">Được tối ưu để thú cưng của bạn luôn mát mẻ và khỏe mạnh</p>
+        </div>
+        <div class="services-grid">
+          
+          <!-- Service Card 1: Pet Walker -->
+          <div class="service-card card-terracotta">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-dog"></i>
+            </div>
+            <div class="lily-stamp">✿</div>
+            <h3 class="service-name">Pet Walker (Dắt Đi Dạo)</h3>
+            <p class="service-desc">
+              Thú cưng được dạo chơi, vận động dưới những tán cây xanh mát của công viên Việt Nam. Người dắt sẽ chuẩn bị nước uống mát lạnh và nghỉ ngơi trên ghế đá.
+            </p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check text-primary"></i> Dạo công viên mát mẻ</li>
+              <li><i class="fa-solid fa-check text-primary"></i> Cung cấp nước uống bù khoáng</li>
+              <li><i class="fa-solid fa-check text-primary"></i> Lau chân & vệ sinh sau khi dạo</li>
+              <li><i class="fa-solid fa-check text-primary"></i> Gửi hình ảnh báo cáo liên tục</li>
+            </ul>
+            <div class="service-pricing">
+              <span class="price">100.000đ</span> <span class="unit">/ giờ</span>
+            </div>
+            <a href="#booking-section" class="btn btn-secondary btn-full-width select-service-btn" data-service="walker">Chọn Dịch Vụ này</a>
+          </div>
+          <!-- Service Card 2: Pet Sitter -->
+          <div class="service-card card-lemon">
+            <div class="service-icon-box">
+              <i class="fa-solid fa-cat"></i>
+            </div>
+            <div class="lily-stamp">✿</div>
+            <h3 class="service-name">Pet Sitter (Trông Giữ Thú Cưng)</h3>
+            <p class="service-desc">
+              Chăm sóc thú cưng tại nhà hoặc tại các Hub nghỉ dưỡng Natsu Amalfi mát mẻ. Phù hợp cho những ngày bạn bận rộn hoặc đi du lịch mùa hè.
+            </p>
+            <ul class="service-features">
+              <li><i class="fa-solid fa-check text-secondary"></i> Phòng điều hòa lọc không khí</li>
+              <li><i class="fa-solid fa-check text-secondary"></i> Chế độ ăn uống mùa hè tươi mát</li>
+              <li><i class="fa-solid fa-check text-secondary"></i> Tắm mát dưỡng lông dịu nhẹ</li>
+              <li><i class="fa-solid fa-check text-secondary"></i> Đồ chơi kích thích trí tuệ Zen</li>
+            </ul>
+            <div class="service-pricing">
+              <span class="price">250.000đ</span> <span class="unit">/ ngày</span>
+            </div>
+            <a href="#booking-section" class="btn btn-secondary btn-full-width select-service-btn" data-service="sitter">Chọn Dịch Vụ này</a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Map Section -->
+    <section class="map-section" id="map-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Hệ thống Trạm dừng bên Công viên</h2>
+          <p class="section-subtitle">Tọa lạc ngay cạnh các lá phổi xanh để thú cưng của bạn dễ dàng dạo bộ</p>
+        </div>
+        <div class="map-grid">
+          <div class="map-info-card">
+            <h3>Tìm chi nhánh gần bạn nhất</h3>
+            <p>Chúng tôi đặt các Hub chăm sóc sát các công viên rợp bóng cây nhằm đảm bảo thú cưng không phải di chuyển xa trên đường nhựa nóng.</p>
+            
+            <div class="location-list">
+              <div class="location-item active" data-lat="10.7762" data-lng="106.6917" id="hub-taodan">
+                <div class="loc-marker"><i class="fa-solid fa-tree"></i></div>
+                <div class="loc-details">
+                  <h4>Hub Công viên Tao Đàn</h4>
+                  <p>Quận 1, TP. Hồ Chí Minh</p>
+                </div>
+              </div>
+              <div class="location-item" data-lat="10.8033" data-lng="106.6806" id="hub-giadinh">
+                <div class="loc-marker"><i class="fa-solid fa-tree"></i></div>
+                <div class="loc-details">
+                  <h4>Hub Công viên Gia Định</h4>
+                  <p>Quận Gò Vấp / Phú Nhuận, TP. HCM</p>
+                </div>
+              </div>
+              <div class="location-item" data-lat="21.0163" data-lng="105.8475" id="hub-thongnhat">
+                <div class="loc-marker"><i class="fa-solid fa-tree"></i></div>
+                <div class="loc-details">
+                  <h4>Hub Công viên Thống Nhất</h4>
+                  <p>Quận Hai Bà Trưng, Hà Nội</p>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-full-width" id="btn-find-nearest">
+              <i class="fa-solid fa-location-crosshairs"></i> Định vị & Tìm Hub Gần Nhất
+            </button>
+            <div id="nearest-hub-alert" class="nearest-alert hidden"></div>
+          </div>
+          
+          <div class="map-container-wrapper">
+            <div id="map"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Booking Form Section (Multi-step) -->
+    <section class="booking-section" id="booking-section">
+      <div class="container">
+        <div class="booking-wrapper">
+          <div class="booking-header-box">
+            <h2 class="text-center">Đặt lịch dạo chơi Natsu Amalfi</h2>
+            <div class="step-indicator">
+              <div class="step-indicator-item active" data-step="1">
+                <span class="step-num">1</span>
+                <span class="step-label">Dịch vụ</span>
+              </div>
+              <div class="step-indicator-item" data-step="2">
+                <span class="step-num">2</span>
+                <span class="step-label">Thú cưng</span>
+              </div>
+              <div class="step-indicator-item" data-step="3">
+                <span class="step-num">3</span>
+                <span class="step-label">Thời gian</span>
+              </div>
+              <div class="step-indicator-item" data-step="4">
+                <span class="step-num">4</span>
+                <span class="step-label">Xác nhận</span>
+              </div>
+            </div>
+          </div>
+          <form id="booking-form" class="booking-form">
+            
+            <!-- STEP 1: Dịch vụ & Gói thời gian -->
+            <div class="form-step active" id="step-1">
+              <div class="form-group">
+                <label class="form-label">Chọn Loại Dịch Vụ</label>
+                <div class="service-selection-grid">
+                  <label class="service-option-card">
+                    <input type="radio" name="service_type" value="walker" checked id="radio-walker">
+                    <div class="opt-content">
+                      <span class="opt-icon"><i class="fa-solid fa-dog"></i></span>
+                      <span class="opt-title">Pet Walker</span>
+                      <span class="opt-desc">Dắt đi dạo công viên</span>
+                      <span class="opt-price">100.000đ / giờ</span>
+                    </div>
+                  </label>
+                  <label class="service-option-card">
+                    <input type="radio" name="service_type" value="sitter" id="radio-sitter">
+                    <div class="opt-content">
+                      <span class="opt-icon"><i class="fa-solid fa-cat"></i></span>
+                      <span class="opt-title">Pet Sitter</span>
+                      <span class="opt-desc">Trông giữ ngày mát mẻ</span>
+                      <span class="opt-price">250.000đ / ngày</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+              <div class="form-group" id="duration-group">
+                <label class="form-label" id="duration-label" for="booking-duration">Thời lượng dạo chơi (giờ)</label>
+                <div class="number-input-wrapper">
+                  <button type="button" class="btn-qty" id="btn-duration-minus">-</button>
+                  <input type="number" id="booking-duration" name="duration" min="1" max="8" value="1" readonly>
+                  <button type="button" class="btn-qty" id="btn-duration-plus">+</button>
+                </div>
+                <small class="form-helper" id="duration-helper">Chúng tôi khuyên dắt đi dạo tối đa 3-4 giờ vào mùa hè để thú cưng không bị mệt.</small>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Dịch vụ bổ sung mùa hè</label>
+                <div class="addons-grid">
+                  <label class="addon-item">
+                    <input type="checkbox" name="addons" value="gelato" data-price="30000">
+                    <span class="addon-custom-box"></span>
+                    <span class="addon-name">Kem Gelato cho thú cưng (vị mát lành)</span>
+                    <span class="addon-price">+30.000đ</span>
+                  </label>
+                  <label class="addon-item">
+                    <input type="checkbox" name="addons" value="spa" data-price="80000">
+                    <span class="addon-custom-box"></span>
+                    <span class="addon-name">Tắm mát mát xa tinh dầu hoa ly sau dạo chơi</span>
+                    <span class="addon-price">+80.000đ</span>
+                  </label>
+                </div>
+              </div>
+              <div class="price-estimation-bar">
+                <span class="est-label">Tạm tính:</span>
+                <span class="est-value" id="price-estimation">100.000đ</span>
+              </div>
+              <div class="form-navigation">
+                <div></div>
+                <button type="button" class="btn btn-primary btn-next" id="btn-step1-next">Tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+            <!-- STEP 2: Thông tin chủ & thú cưng -->
+            <div class="form-step" id="step-2">
+              <h3 class="step-title">Thông tin chủ và thú cưng</h3>
+              
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="owner-name">Tên của bạn *</label>
+                  <input type="text" id="owner-name" name="owner_name" placeholder="Ví dụ: Nguyễn Văn A" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="owner-phone">Số điện thoại liên lạc *</label>
+                  <input type="tel" id="owner-phone" name="owner_phone" placeholder="Ví dụ: 0901234567" required>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="pet-name">Tên thú cưng *</label>
+                  <input type="text" id="pet-name" name="pet_name" placeholder="Ví dụ: Shiba LuLu" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="pet-type">Loài thú cưng</label>
+                  <select id="pet-type" name="pet_type">
+                    <option value="dog">Chó</option>
+                    <option value="cat">Mèo</option>
+                    <option value="other">Thú cưng khác</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="special-notes">Ghi chú đặc biệt cho thú cưng (Sở thích, dị ứng, thói quen...)</label>
+                <textarea id="special-notes" name="special_notes" rows="3" placeholder="Ví dụ: Bé rất thích ngửi hoa ly, sợ tiếng còi xe to..."></textarea>
+              </div>
+              <div class="form-navigation">
+                <button type="button" class="btn btn-secondary btn-prev"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                <button type="button" class="btn btn-primary btn-next" id="btn-step2-next">Tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+            <!-- STEP 3: Lịch trình & Địa điểm -->
+            <div class="form-step" id="step-3">
+              <h3 class="step-title">Thời gian & Chi nhánh dạo chơi</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="select-hub">Chọn Trạm dừng / Chi nhánh</label>
+                <select id="select-hub" name="hub">
+                  <option value="taodan">Hub Công viên Tao Đàn (Quận 1, TP.HCM)</option>
+                  <option value="giadinh">Hub Công viên Gia Định (Gò Vấp, TP.HCM)</option>
+                  <option value="thongnhat">Hub Công viên Thống Nhất (Hai Bà Trưng, Hà Nội)</option>
+                </select>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="booking-date">Ngày dạo chơi *</label>
+                  <input type="date" id="booking-date" name="booking_date" required>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="booking-time">Giờ bắt đầu *</label>
+                  <input type="time" id="booking-time" name="booking_time" required>
+                  <small class="form-helper text-primary" id="time-helper">Bạn nên chọn khung giờ mát mẻ như gợi ý thời tiết ở trên.</small>
+                </div>
+              </div>
+              <div class="form-navigation">
+                <button type="button" class="btn btn-secondary btn-prev"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                <button type="button" class="btn btn-primary btn-next" id="btn-step3-next">Tiếp theo <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+            <!-- STEP 4: Xác nhận & Hoàn tất -->
+            <div class="form-step" id="step-4">
+              <h3 class="step-title">Xác nhận lịch đặt lịch dạo chơi</h3>
+              
+              <div class="booking-summary-card">
+                <div class="summary-row">
+                  <span class="sum-lbl">Khách hàng:</span>
+                  <strong id="sum-owner">Nguyễn Văn A (-0901234567)</strong>
+                </div>
+                <div class="summary-row">
+                  <span class="sum-lbl">Thú cưng:</span>
+                  <strong id="sum-pet">Chó LuLu (Chó)</strong>
+                </div>
+                <div class="summary-row">
+                  <span class="sum-lbl">Dịch vụ:</span>
+                  <strong id="sum-service">Pet Walker (2 giờ)</strong>
+                </div>
+                <div class="summary-row" id="sum-addons-row">
+                  <span class="sum-lbl">Dịch vụ thêm:</span>
+                  <span id="sum-addons">Kem Gelato cho thú cưng</span>
+                </div>
+                <div class="summary-row">
+                  <span class="sum-lbl">Địa điểm:</span>
+                  <strong id="sum-location">Hub Công viên Tao Đàn</strong>
+                </div>
+                <div class="summary-row">
+                  <span class="sum-lbl">Lịch hẹn:</span>
+                  <strong id="sum-datetime">Ngày 28/06/2026 lúc 17:00</strong>
+                </div>
+                <div class="divider"></div>
+                <div class="summary-total">
+                  <span>Tổng tiền thanh toán:</span>
+                  <span id="sum-total">230.000đ</span>
+                </div>
+              </div>
+              <div class="terms-check">
+                <label class="addon-item">
+                  <input type="checkbox" id="agree-terms" required>
+                  <span class="addon-custom-box"></span>
+                  <span class="addon-name text-small">Tôi đồng ý với các điều khoản bảo vệ sức khỏe thú cưng trong mùa hè.</span>
+                </label>
+              </div>
+              <div class="form-navigation">
+                <button type="button" class="btn btn-secondary btn-prev"><i class="fa-solid fa-arrow-left"></i> Quay lại</button>
+                <button type="submit" class="btn btn-primary" id="btn-submit-booking">
+                  <i class="fa-solid fa-circle-check"></i> Xác nhận & Đặt lịch
+                </button>
+              </div>
+            </div>
+          </form>
+          <!-- Success State Display -->
+          <div class="booking-success-box hidden" id="booking-success-box">
+            <div class="success-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h2>Đặt lịch dạo chơi thành công!</h2>
+            <p>Hệ thống đã ghi nhận lịch của bé cưng nhà bạn. Trạm dừng Natsu Amalfi Park đã sẵn sàng!</p>
+            
+            <div class="tracking-code-container">
+              <p>Mã theo dõi lịch trình của bạn:</p>
+              <div class="tracking-code-badge" id="success-tracking-code">SUM-PARK-XXXX</div>
+              <p class="text-small text-muted">Lưu lại mã này để kiểm tra tiến trình dạo chơi tại mục "Tra cứu đơn" ở dưới.</p>
+            </div>
+            <div class="success-actions">
+              <button class="btn btn-primary" id="btn-success-reset">Đặt thêm lịch mới</button>
+              <a href="#tracking-section" class="btn btn-secondary" id="btn-success-track">Đến trang Tra cứu đơn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Tracking Portal Section -->
+    <section class="tracking-section" id="tracking-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Theo Dõi Hành Trình Dạo Chơi</h2>
+          <p class="section-subtitle">Theo dõi hoạt động dạo bộ, ăn mát và tắm rửa của bé yêu thời gian thực</p>
+        </div>
+        
+        <div class="tracking-card">
+          <div class="tracking-input-bar">
+            <label for="tracking-code-input" class="sr-only">Nhập mã theo dõi</label>
+            <input type="text" id="tracking-code-input" placeholder="Nhập mã theo dõi (Ví dụ: SUM-PARK-XXXX)" aria-label="Mã theo dõi">
+            <button class="btn btn-primary" id="btn-track-submit">
+              <i class="fa-solid fa-magnifying-glass"></i> Tra cứu ngay
+            </button>
+          </div>
+          <div id="tracking-error" class="tracking-error hidden">Không tìm thấy đơn hàng với mã này. Hãy thử đặt lịch trước nhé!</div>
+          
+          <div class="tracking-result-box hidden" id="tracking-result-box">
+            <div class="tracking-meta-info">
+              <div>
+                <h4>Đơn hàng của: <span id="track-pet-name">Shiba Lulu</span></h4>
+                <p>Chi nhánh: <span id="track-hub-name">Hub Công viên Tao Đàn</span></p>
+              </div>
+              <div class="text-right">
+                <span class="tracking-status-badge badge-active" id="track-status-text">Đang dạo chơi công viên</span>
+                <button class="btn btn-small btn-secondary" id="btn-simulate-progress" style="margin-top: 5px;">
+                  <i class="fa-solid fa-forward"></i> Mô phỏng Tiến độ dạo bộ
+                </button>
+              </div>
+            </div>
+            <!-- The Live Status Timeline -->
+            <div class="timeline">
+              <div class="timeline-item" id="tl-step-1">
+                <div class="tl-icon active"><i class="fa-solid fa-clipboard-check"></i></div>
+                <div class="tl-content">
+                  <h5 class="tl-title">Đã tiếp nhận lịch đặt</h5>
+                  <p class="tl-time" id="tl-time-1">10:30, Hôm nay</p>
+                  <p class="tl-desc">Thông tin của bé đã được gửi tới điều phối viên Natsu Amalfi Park.</p>
+                </div>
+              </div>
+              
+              <div class="timeline-item" id="tl-step-2">
+                <div class="tl-icon"><i class="fa-solid fa-person-walking-luggage"></i></div>
+                <div class="tl-content">
+                  <h5 class="tl-title">Người dắt thú cưng đang di chuyển tới</h5>
+                  <p class="tl-time" id="tl-time-2">Chờ cập nhật</p>
+                  <p class="tl-desc">Pet Walker đã chuẩn bị đầy đủ bình nước lọc, túi vệ sinh và bắt đầu di chuyển.</p>
+                </div>
+              </div>
+              <div class="timeline-item" id="tl-step-3">
+                <div class="tl-icon"><i class="fa-solid fa-tree"></i></div>
+                <div class="tl-content">
+                  <h5 class="tl-title">Đang dạo chơi tại Công viên</h5>
+                  <p class="tl-time" id="tl-time-3">Chờ cập nhật</p>
+                  <p class="tl-desc">Bé đang đi dạo trên con đường mát rợp bóng cây dưới công viên, hít thở không khí và nghỉ mát.</p>
+                </div>
+              </div>
+              <div class="timeline-item" id="tl-step-4">
+                <div class="tl-icon"><i class="fa-solid fa-house-chimney-user"></i></div>
+                <div class="tl-content">
+                  <h5 class="tl-title">Đã bàn giao thú cưng về nhà an toàn</h5>
+                  <p class="tl-time" id="tl-time-4">Chờ cập nhật</p>
+                  <p class="tl-desc">Buổi đi dạo kết thúc tốt đẹp. Bé đã được lau chân sạch sẽ, cho uống nước mát và bàn giao lại cho chủ.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Booking Dashboard (LocalStorage Management) -->
+    <section class="dashboard-section" id="dashboard-section">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Quản lý các Lịch hẹn của bạn</h2>
+          <p class="section-subtitle">Danh sách đặt lịch lưu trữ an toàn trên trình duyệt của bạn</p>
+        </div>
+        
+        <div class="dashboard-card">
+          <div class="dashboard-controls">
+            <div class="search-box">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="dashboard-search" placeholder="Tìm theo tên thú cưng...">
+            </div>
+            <div class="filter-box">
+              <label for="dashboard-filter" class="sr-only">Lọc theo trạng thái</label>
+              <select id="dashboard-filter" aria-label="Bộ lọc">
+                <option value="all">Tất cả lịch hẹn</option>
+                <option value="confirmed">Đã tiếp nhận</option>
+                <option value="en_route">Đang đến đón</option>
+                <option value="active">Đang dạo chơi</option>
+                <option value="completed">Đã hoàn thành</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="booking-table" id="booking-table">
+              <thead>
+                <tr>
+                  <th>Mã số</th>
+                  <th>Thú cưng</th>
+                  <th>Dịch vụ</th>
+                  <th>Thời gian đặt</th>
+                  <th>Địa điểm</th>
+                  <th>Tổng tiền</th>
+                  <th>Trạng thái</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="booking-table-body">
+                <!-- Will be dynamically populated by JS -->
+                <tr class="empty-row">
+                  <td colspan="8" class="text-center text-muted">
+                    <p><i class="fa-regular fa-folder-open" style="font-size: 2.5rem; display: block; margin-bottom: 10px;"></i> Bạn chưa có lịch dạo chơi nào.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Reviews / Testimonials Section -->
+    <section class="reviews" id="reviews">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Nhật Ký Dạo Chơi Mùa Hè</h2>
+          <p class="section-subtitle">Được chia sẻ bởi các bạn thú cưng và chủ nuôi dễ thương tại Việt Nam</p>
+        </div>
+        <div class="reviews-grid">
+          
+          <div class="review-card">
+            <div class="lily-stamp">✿</div>
+            <div class="review-pet-info">
+              <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=150" alt="Chó Shiba LuLu" class="review-pet-avatar">
+              <div class="review-pet-meta">
+                <h4>Chó Shiba LuLu & Chị Vy</h4>
+                <p><i class="fa-solid fa-tree text-primary"></i> Dạo chơi ở Công viên Tao Đàn</p>
+              </div>
+            </div>
+            <p class="review-text">
+              "Lulu nhà mình cực kỳ thích đi dạo ở công viên Tao Đàn vào chiều tối. Người dắt của Natsu Amalfi Park chu đáo lắm, luôn chuẩn bị nước lạnh cho bé và dắt bé đi dọc các con đường rợp bóng hoa ly mát rượi. Mình thích nhất là có mã để kiểm tra xem bé đang dạo chơi hay nằm nghỉ mát!"
+            </p>
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="lily-stamp">✿</div>
+            <div class="review-pet-info">
+              <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=150" alt="Mèo Miu Miu" class="review-pet-avatar">
+              <div class="review-pet-meta">
+                <h4>Mèo Miu Miu & Anh Tuấn</h4>
+                <p><i class="fa-solid fa-house-circle-check text-secondary"></i> Dịch vụ Pet Sitter ngày mát</p>
+              </div>
+            </div>
+            <p class="review-text">
+              "Bình thường mùa hè Miu Miu rất lười ăn và hay bị nóng. Gửi bé ở Hub Gia Định có máy lạnh lọc không khí sạch sẽ, lại còn có thêm kem gelato vị mát dành riêng cho mèo cưng nữa. Bé ở đó nằm ngủ lười dưới sàn gỗ thơm phức, nhìn cưng dã man."
+            </p>
+            <div class="review-stars">
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+              <i class="fa-solid fa-star"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Footer Section -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <span class="logo-icon"><i class="fa-solid fa-seedling"></i></span>
+          <span class="logo-text">Natsu Amalfi <span class="logo-highlight">Park</span></span>
+        </a>
+        <p class="footer-desc">
+          Mang phong cách sống thanh mát, yêu thiên nhiên của Ý và Nhật Bản đến với hành trình chăm sóc thú cưng của bạn tại Việt Nam.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="Tiktok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h4>Liên kết nhanh</h4>
+        <ul class="footer-links">
+          <li><a href="#services">Dịch vụ dạo chơi</a></li>
+          <li><a href="#weather-section">Lời khuyên thời tiết</a></li>
+          <li><a href="#map-section">Bản đồ chi nhánh</a></li>
+          <li><a href="#booking-section">Đặt lịch ngay</a></li>
+        </ul>
+      </div>
+      <div class="footer-contact">
+        <h4>Liên hệ với chúng tôi</h4>
+        <p><i class="fa-solid fa-envelope"></i> hello@natsualmalfipark.vn</p>
+        <p><i class="fa-solid fa-phone"></i> 1900 6868 (8:00 - 21:00)</p>
+        <p><i class="fa-solid fa-location-dot"></i> 55 Sương Nguyệt Ánh, Phường Bến Thành, Quận 1, TP. HCM</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container text-center">
+        <p>© 2026 Natsu Amalfi Park. Thiết kế với 💛 dành cho thú cưng Việt Nam.</p>
+      </div>
+    </div>
+  </footer>
+  <!-- Leaflet Map JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <!-- Main Logic Script -->
+  <script src="app.js"></script>
+</body>
+</html>
